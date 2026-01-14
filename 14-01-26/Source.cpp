@@ -8,39 +8,44 @@ void readNumbers()
 {
 	ifstream num("numbers.txt");
 	char line[300] = {};
-
-	for (int i = 0; i <= 100; i++)
+	while (!num.eof())
 	{
 		num.read(line, 300);
-		//cout << "Number: " << i << endl;
-		Sleep(200);
+	}
+	for (int i = 0; i < 20; i++)
+	{
+		cout << line[i];
+		Sleep(100);
 	}
 }
 
 void readLetters()
 {
-	ifstream let("numbers.txt");
+	ifstream let("letters.txt");
 	char line[300] = {};
-	for (char c = 'A'; c <= 'Z'; c++)
+	while (!let.eof())
 	{
 		let.read(line, 300);
-		//cout << "Letter: " << c << endl;
-		Sleep(500);
+	}
+	for (int i = 0; i < 20; i++)
+	{
+		cout << line[i];
+		Sleep(200);
 	}
 }
 
 int main()
 {
 	ofstream num("numbers.txt");
-	for (int i = 0; i <= 100; i++)
+	for (int i = 0; i <= 10; i++)
 	{
-		num << "Number: " << i << endl;
+		num << i << endl;
 	}
 
 	ofstream let("letters.txt");
-	for (char c = 'A'; c <= 'Z'; c++)
+	for (char c = 'A'; c <= 'J'; c++)
 	{
-		let << "Letter: " << c << endl;
+		let << c << endl;
 	}
 
 	thread t1(readNumbers);
